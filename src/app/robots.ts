@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://www.ranaise.site/sitemap.xml",
+    sitemap: "https://ranaise.site/sitemap.xml",
   };
 }

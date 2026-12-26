@@ -15,6 +15,7 @@ const internshipProjectIds = ["ai-moderator-2026", "medusa-simulator-2026"];
 
 export function Projects() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [dragOffset, setDragOffset] = useState(0);
   const pointerStart = useRef<number | null>(null);
@@ -22,12 +23,13 @@ export function Projects() {
   const isInternship = internshipProjectIds.includes(activeProject.id);
 
   useEffect(() => {
-    if (isDragging || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (paused || isDragging || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = window.setInterval(() => setActiveIndex((current) => (current + 1) % projectsData.length), autoplayDelay);
     return () => window.clearInterval(timer);
-  }, [isDragging]);
+  }, [isDragging, paused]);
 
   const move = (direction: 1 | -1) => {
+    setPaused(true);
     setActiveIndex((current) => (current + direction + projectsData.length) % projectsData.length);
   };
 
@@ -35,11 +37,15 @@ export function Projects() {
     if (event.pointerType === "mouse" && event.button !== 0) return;
     pointerStart.current = event.clientX;
     setIsDragging(true);
-    event.currentTarget.setPointerCapture(event.pointerId);
+    setPaused(true);
   };
 
   const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
     if (pointerStart.current === null) return;
+    // Leave ordinary clicks on the lightbox button. Only capture after a drag.
+    if (Math.abs(event.clientX - pointerStart.current) > 8) {
+      event.currentTarget.setPointerCapture(event.pointerId);
+    }
     setDragOffset(Math.max(-170, Math.min(170, event.clientX - pointerStart.current)));
   };
 
@@ -74,13 +80,15 @@ export function Projects() {
       <header className="projects-carousel-header">
         <div>
           <p className="section-kicker"><span>All projects</span></p>
-          <h2>Built across screens and systems</h2>
+          <h1>Built across screens and systems</h1>
         </div>
-        <p><strong>08</strong> projects, moving from backend systems and AI tools to mobile applications and interactive software.</p>
+        <p><strong>{String(projectsData.length).padStart(2, "0")}</strong> projects across backend engineering, applied AI and interactive applications.</p>
       </header>
 
       <div
         className="project-carousel-shell"
+        onFocus={() => setPaused(true)}
+        onPointerEnter={() => setPaused(true)}
         tabIndex={0}
         onKeyDown={handleKeyDown}
         aria-roledescription="carousel"
@@ -92,10 +100,11 @@ export function Projects() {
           onPointerMove={handlePointerMove}
           onPointerUp={resetPointer}
           onPointerCancel={handlePointerCancel}
+          onPointerLeave={handlePointerCancel}
         >
           <div className="project-carousel-track" style={{ transform: `translate3d(calc(-${activeIndex * 100}% + ${dragOffset}px), 0, 0)` }}>
             {projectsData.map((project, index) => (
-              <div className="project-carousel-slide" key={project.id} aria-hidden={index !== activeIndex}>
+              <div className="project-carousel-slide" key={project.id} inert={index !== activeIndex}>
                 <PhotoLightbox images={[project.screenshot, ...(project.mobileScreenshot ? [project.mobileScreenshot] : [])]} title={`${project.title} interface preview`} description={<p>{project.overview}</p>} className="project-carousel-media-trigger"><Image src={project.screenshot} alt={`${project.title} interface preview`} fill sizes="(max-width: 767px) calc(100vw - 40px), 62vw" className="object-contain" draggable={false} preload={index === 0} /><span className="project-carousel-slide-number">{String(index + 1).padStart(2, "0")}</span></PhotoLightbox>
               </div>
             ))}
@@ -105,7 +114,7 @@ export function Projects() {
         <div className="project-carousel-copy" key={activeProject.id} aria-live="polite">
           <div className="project-carousel-copy-topline"><span>{String(activeIndex + 1).padStart(2, "0")} / {String(projectsData.length).padStart(2, "0")}</span><span>{isInternship ? "Internship work" : "Project"}</span><span>{activeProject.year}</span></div>
           <div>
-            <h3>{activeProject.title}</h3>
+            <h2>{activeProject.title}</h2>
             <p>{activeProject.subtitle}</p>
             <TechnicalTags items={activeProject.technologies} className="project-carousel-tags" />
           </div>
@@ -123,7 +132,7 @@ export function Projects() {
 
       <nav className="project-carousel-index" aria-label="Choose project">
         {projectsData.map((project, index) => (
-          <button key={project.id} type="button" className={index === activeIndex ? "is-active" : ""} onClick={() => setActiveIndex(index)} aria-current={index === activeIndex ? "true" : undefined}>
+          <button key={project.id} type="button" className={index === activeIndex ? "is-active" : ""} onClick={() => { setPaused(true); setActiveIndex(index); }} aria-current={index === activeIndex ? "true" : undefined}>
             <span>{String(index + 1).padStart(2, "0")}</span>
             <strong>{project.title}</strong>
           </button>

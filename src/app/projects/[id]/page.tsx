@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { id } = await params;
   const project = projectsData.find((item) => item.id === id);
   if (!project) return {};
-  const canonicalUrl = `https://www.ranaise.site/projects/${project.id}`;
+  const canonicalUrl = `https://ranaise.site/projects/${project.id}`;
   return { title: project.title, description: project.overview, alternates: { canonical: `/projects/${project.id}` }, openGraph: { title: project.title, description: project.overview, url: canonicalUrl, images: [project.screenshot] } };
 }
 
@@ -40,11 +40,12 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   const projectType = isInternship ? "Internship project" : "Academic and personal project";
   const architectureTitle = id === "medusa-simulator-2026" ? "From code to visible results" : id === "ai-moderator-2026" ? "From chat to clear action" : "How the system is connected";
   const heroImages = [details.image, ...(project.mobileScreenshot ? [project.mobileScreenshot] : [])];
+  const moderator = id === "ai-moderator-2026";
   const sectionLinks = [
     { href: "#overview", label: "Overview" },
     ...(details.architecture ? [{ href: "#architecture", label: "Architecture" }] : []),
     { href: "#technical-work", label: "Technical work" },
-    { href: "#features", label: "Features" },
+    ...(moderator ? [{ href: "#review", label: "Review and testing" }] : [{ href: "#features", label: "Features" }]),
     ...(galleries.length > 0 ? [{ href: "#gallery", label: "Gallery" }] : []),
   ];
 
@@ -94,7 +95,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           <section id="overview" className="project-dossier-section project-dossier-overview-section">
             <div className="project-dossier-section-mark"><p>Overview</p></div>
             <div className="project-dossier-section-body">
-              <h2>{id === "ai-moderator-2026" ? "Moderation with clear control" : id === "medusa-simulator-2026" ? "Making algorithms easier to understand" : "Project goals"}</h2>
+              <h2>{id === "ai-moderator-2026" ? "When should the system ask for AI analysis?" : id === "medusa-simulator-2026" ? "Making algorithms easier to understand" : "Project goals"}</h2>
               <div className="project-dossier-copy"><p>{details.description}</p><p>{details.workflow}</p></div>
             </div>
           </section>
@@ -102,7 +103,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           {details.architecture && <section id="architecture" className="project-dossier-section project-dossier-architecture-section">
             <div className="project-dossier-section-mark"><p>Architecture</p></div>
             <div className="project-dossier-section-body">
-              <div className="project-dossier-section-heading"><h2>{architectureTitle}</h2><p>A traceable path from input to output, with each layer visible.</p></div>
+              <div className="project-dossier-section-heading"><h2>{architectureTitle}</h2><p>{moderator ? "AI analysis is optional. The dashboard reads the backend state throughout the session." : "Each stage turns a submitted program into a visible result."}</p></div>
               <ArchitectureFlow steps={details.architecture} />
             </div>
           </section>}
@@ -115,13 +116,25 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             </div>
           </section>
 
-          <section id="features" className="project-dossier-section">
+          {moderator ? (
+            <section id="review" className="project-dossier-section">
+              <div className="project-dossier-section-mark"><p>Review and testing</p></div>
+              <div className="project-dossier-section-body">
+                <h2>Could a harmless message be flagged?</h2>
+                <div className="project-dossier-copy">
+                  <p>I manually reviewed the system’s decisions and tested for false positives. I checked whether the assigned violation category fit the meaning of the message and whether the decision followed the same rules as similar cases.</p>
+                  <p>The Flet dashboard brings together violations, region information, timestamps and active prison sessions. Filters and a configurable refresh interval help a reviewer follow changes to a session.</p>
+                  <p><strong>Limitations. </strong>A category and timestamp alone can’t explain a speaker’s intent. A reviewer still needs context to judge whether a flag makes sense.</p>
+                </div>
+              </div>
+            </section>
+          ) : <section id="features" className="project-dossier-section">
             <div className="project-dossier-section-mark"><p>Features</p></div>
             <div className="project-dossier-section-body">
               <h2>What it can do</h2>
               <div className="project-feature-grid">{details.features.map((feature, index) => <article key={feature.title}><span>{String(index + 1).padStart(2, "0")}</span><h3>{feature.title}</h3><p>{feature.desc}</p></article>)}</div>
             </div>
-          </section>
+          </section>}
 
           {galleries.length > 0 && <section id="gallery" className="project-dossier-section project-dossier-gallery-section">
             <div className="project-dossier-section-mark"><p>Gallery</p></div>

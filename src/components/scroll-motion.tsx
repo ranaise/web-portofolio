@@ -4,9 +4,8 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
 const scrollMotionSelectors = [
-  "main > section",
+  "main:not(.games-page) > section:not(.home-hero, .projects-carousel-page)",
   "main > .route-page > *",
-  ".project-dossier-hero",
   ".project-dossier-signalbar",
   ".project-dossier-section",
   ".project-dossier-footer",
@@ -27,8 +26,12 @@ export function ScrollMotion() {
     }
 
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => entry.target.classList.toggle("is-scroll-visible", entry.isIntersecting));
-    }, { threshold: 0.14, rootMargin: "0px 0px -8% 0px" });
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-scroll-visible");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0, rootMargin: "0px 0px -8% 0px" });
 
     elements.forEach((element) => observer.observe(element));
     return () => observer.disconnect();

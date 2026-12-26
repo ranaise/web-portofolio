@@ -1,8 +1,10 @@
 import { MetadataRoute } from "next";
 import { projectsData } from "@/data";
 
+import { games } from "@/data/games";
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://www.ranaise.site";
+  const baseUrl = "https://ranaise.site";
   return [
     {
       url: baseUrl,
@@ -10,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
-    ...["projects", "experience", "about"].map((route) => ({
+    ...["projects", "games", ...games.map(({ slug }) => `games/${slug}`), "experience", "about"].map((route) => ({
       url: `${baseUrl}/${route}`,
       lastModified: new Date(),
       changeFrequency: "monthly" as const,

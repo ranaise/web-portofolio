@@ -30,7 +30,7 @@ const architectureDetails: Array<[string, ArchitectureDetail]> = [
   ["HTTP Request", { description: "Sends message context as JSON", icon: Cable }],
   ["FastAPI Backend", { description: "Receives and routes requests", icon: ServerCog }],
   ["Rule Normalization", { description: "Checks deterministic rules first", icon: ShieldCheck }],
-  ["AI Analysis", { description: "Reviews ambiguous content", icon: BrainCircuit }],
+  ["AI Analysis", { description: "Only for ambiguous cases", icon: BrainCircuit }],
   ["Violation State", { description: "Stores the moderation decision", icon: Activity }],
   ["Prison / AI Jailer", { description: "Applies and resolves restrictions", icon: Bot }],
   ["Dashboard Monitoring", { description: "Surfaces live operational state", icon: PanelTop }],

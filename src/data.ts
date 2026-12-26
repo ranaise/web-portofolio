@@ -56,18 +56,19 @@ export interface EducationItem {
 export const navigationItems = [
   { label: "Home", href: "/" },
   { label: "Work", href: "/projects" },
+  { label: "Games", href: "/games" },
   { label: "Experience", href: "/experience" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/#contact" },
 ];
 
 export const profileDetails = {
-  name: "Rafa'Na'ilah Septia",
+  name: "Rafa'na'ilah Septia",
   email: "rafasepti06@gmail.com",
   phone: "+6288215027255",
   linkedin: "https://linkedin.com/in/ranaise/",
   github: "https://github.com/ranaise/",
-  education: "Seventh semester Informatics undergraduate at Telkom University",
+  education: "Final-year Informatics undergraduate at Telkom University",
   interests: "Web3, cybersecurity, artificial intelligence, and interactive systems",
 };
 
@@ -82,9 +83,8 @@ export const educationDetails: EducationItem = {
 };
 
 export const quickFacts = [
-  "Informatics student, GPA 3.7",
-  "Programming intern at Medusa Technology, completed",
-  "Scholarship awardee, 2023 and 2025",
+  "Former programming intern at Medusa Technology",
+  ...educationDetails.awards,
   "Adaptive Network Laboratory member",
 ];
 
@@ -94,16 +94,16 @@ export const experienceData: ExperienceItem[] = [
     role: "Programming Intern",
     company: "Medusa Technology",
     location: "Jakarta, Indonesia",
-    duration: "Jun 2026 - Aug 2026",
-    description: "Built and integrated real time Metaverse systems across a custom Firestorm client, virtual attendance services, AI moderation, interactive in world objects, and an algorithm simulator.",
+    duration: "June 2026 – August 2026",
+    description: "I connected objects in OpenSim to backend services and built tools for people using and monitoring the virtual world.",
     status: "Completed",
     isFeatured: true,
     achievements: [
-      "Modified and repackaged the **Firestorm Viewer** using C++ and XML to create a custom, ready-to-use client that streamlines onboarding for new Metaverse users.",
+      "Customized and repackaged the **Firestorm Viewer** with C++ and XML for new users.",
       "Built a real-time virtual attendance API connecting in-game **LSL** scripts to external servers using Python, FastAPI, and MariaDB.",
-      "Developed an **AI Auto-Moderator** using a local LLM with Ollama and Qwen to monitor chat logs, filter toxic content, and enforce moderation rules in real-time.",
-      "Programmed interactive 3D in-world objects using LSL, including an optimized virtual fashion catalog that improves user inventory management without lagging the server.",
-      "Built the **MEDUSA Algorithm Simulator** with code evaluation, scoring, actual-result playback, animated scenes, and a leaderboard."
+      "Built an **AI Moderator** and monitoring dashboard. I manually checked violation categories and tested for false positives.",
+      "Worked on virtual shopping, asset management and a visual wardrobe catalog. Wrote user guides and technical documentation.",
+      "Built and playtested the **MEDUSA Algorithm Simulator**. I reported bugs while testing 12 programming challenges across six 3D scenes."
     ],
     photos: ["/medusa/photo-1.jpg", "/medusa/photo-2.jpg"]
   }
@@ -140,8 +140,8 @@ export const projectsData: ProjectItem[] = [
     title: "AI Moderator",
     subtitle: "AI-Assisted Chat Moderation for Virtual Worlds",
     year: "2026",
-    overview: "Built an integrated moderation system connecting interactive LSL objects, a FastAPI backend, AI-assisted analysis, an automated prison workflow, and a monitoring dashboard.",
-    contribution: "Integrated the in-world chat and jail objects with moderation logic, session state, AI-assisted review, and a reusable Flet monitoring interface.",
+    overview: "I built a system that checks public chat in a virtual world, applies moderation rules and shows the results on a monitoring dashboard.",
+    contribution: "I connected the in-world objects to FastAPI, built the Flet dashboard and manually reviewed moderation decisions.",
     technologies: ["LSL", "Python", "FastAPI", "Flet", "HTTP/JSON", "Ollama", "Qwen"],
     github: "",
     demo: "",
@@ -166,8 +166,8 @@ export const projectsData: ProjectItem[] = [
     title: "NexEvent",
     subtitle: "Campus Event Management Platform",
     year: "2026",
-    overview: "Developed a campus event management platform featuring intelligent participant management, waitlist automation, geolocation-based event discovery, and QR attendance using Flutter, Laravel, and MySQL.",
-    contribution: "Configured transaction reservation matrices in MySQL, managed Laravel API endpoints, and built user grid dashboards in Flutter.",
+    overview: "Students can find nearby campus events, join a waitlist and check in with a QR code. Organizers can manage registrations from a dashboard.",
+    contribution: "I worked on event reservations in MySQL, managed Laravel API endpoints and built dashboards in Flutter.",
     technologies: ["Flutter", "Laravel", "MySQL"],
     github: "https://github.com/ranaise/NexEvent",
     demo: "",
@@ -365,8 +365,8 @@ export const projectDetails: Record<string, ProjectInterface> = {
     title: "AI Moderator",
     image: "/projects/ai-moderator/ai-moderator-dashboard.webp",
     alt: "AI Moderator monitoring dashboard overview",
-    description: "An internship project connecting public chat from a virtual world to a backend moderation workflow with clear operational states in the interface.",
-    workflow: "Public chat is sent by the LSL moderation object to FastAPI. The backend normalizes the message, checks safe and blocked terms, and requests AI analysis when required. A violation creates a prison session; the jailer can process an apology and release the avatar to the stored location. Dashboard endpoints expose the current state for monitoring.",
+    description: "A false positive here can interrupt someone’s session. A violation can send an avatar to a virtual prison, so the difference between a blocked term and a harmless use of similar language matters.",
+    workflow: "The backend normalizes each message and checks known safe and blocked terms first. When the rules leave room for interpretation, it can ask Qwen, running locally through Ollama, for a second assessment.",
     keyLearning: "A useful AI-assisted system still needs deterministic rules, explicit state transitions, and operational visibility around the model response.",
     architecture: [
       "LSL Chat Object",
@@ -380,9 +380,9 @@ export const projectDetails: Record<string, ProjectInterface> = {
     ],
     coreLogic: [
       "Moderation handoff: The LSL object sends avatar identity, region, position, and chat as JSON.",
-      "Selective analysis: Normalization and safe or blocked terms handle deterministic cases before AI-assisted review.",
-      "Session continuity: Prison state retains the context needed to return an avatar to the original location.",
-      "Operational visibility: Dashboard clients validate responses and preserve empty or unavailable states without invented data.",
+      "Conditional analysis: A message that the rules resolve can skip the model step.",
+      "Session continuity: The jailer can process an apology and return a released avatar to its saved location.",
+      "Monitoring: The dashboard distinguishes an empty result from an unavailable response.",
     ],
     gallery: {
       web: [

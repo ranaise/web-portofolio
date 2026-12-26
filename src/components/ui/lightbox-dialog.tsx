@@ -10,7 +10,19 @@ export interface LightboxProps { isOpen: boolean; onClose: () => void; title: st
 export function LightboxDialog({ isOpen, onClose, title, images, initialIndex = 0, description }: LightboxProps) {
   const [index, setIndex] = React.useState(initialIndex);
   const move = React.useCallback((delta: number) => setIndex((value) => (value + delta + images.length) % images.length), [images.length]);
-  React.useEffect(() => { if (!isOpen) return; const handler = (event: KeyboardEvent) => { if (event.key === "ArrowRight") move(1); if (event.key === "ArrowLeft") move(-1); }; window.addEventListener("keydown", handler); return () => window.removeEventListener("keydown", handler); }, [isOpen, move]);
+  React.useEffect(() => {
+    if (!isOpen || images.length < 2) return;
+    // The dialog handles navigation keys before they bubble to window.
+    const handler = (event: KeyboardEvent) => {
+      if (event.altKey || event.metaKey || event.ctrlKey) return;
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+      event.preventDefault();
+      event.stopPropagation();
+      move(event.key === "ArrowRight" ? 1 : -1);
+    };
+    window.addEventListener("keydown", handler, true);
+    return () => window.removeEventListener("keydown", handler, true);
+  }, [isOpen, images.length, move]);
   if (!images.length) return null;
   return <Dialog open={isOpen} onOpenChange={(open) => { if (!open) onClose(); }}><DialogContent className="lightbox-content grid max-h-[92svh] max-w-[calc(100%-1rem)] grid-cols-1 overflow-hidden bg-[#17130f] p-0 text-[#fffaf0] sm:max-w-6xl lg:grid-cols-[minmax(0,1fr)_330px]">
     <div className="lightbox-stage">
@@ -21,7 +33,7 @@ export function LightboxDialog({ isOpen, onClose, title, images, initialIndex = 
     <div className="lightbox-panel">
       {images.length > 1 && <div className="lightbox-panel-kicker"><span>Use arrows to browse</span></div>}
       <DialogTitle className="lightbox-title">{title}</DialogTitle>
-      {description && <DialogDescription className="lightbox-description">{description}</DialogDescription>}
+      {description && <DialogDescription render={<div />} className="lightbox-description">{description}</DialogDescription>}
       {images.length > 1 && <div className="lightbox-thumbnails" aria-label="Choose image">{images.map((image, imageIndex) => <button key={image} type="button" className={imageIndex === index ? "is-active" : undefined} onClick={() => setIndex(imageIndex)} aria-label={`View image ${imageIndex + 1}`} aria-current={imageIndex === index ? "true" : undefined}><span><Image src={image} alt="" fill sizes="76px" className="object-contain" /></span></button>)}</div>}
     </div>
   </DialogContent></Dialog>;

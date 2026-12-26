@@ -24,26 +24,26 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Rafa'Na'ilah Septia, Software Engineer Portfolio", template: "%s, Rafa'Na'ilah Septia" },
-  description: "A portfolio of backend systems, artificial intelligence projects, and interactive applications by Rafa'Na'ilah Septia.",
+  title: { default: "Rafa'na'ilah Septia, Software Engineer Portfolio", template: "%s, Rafa'na'ilah Septia" },
+  description: "A portfolio of backend systems, artificial intelligence projects, and interactive applications by Rafa'na'ilah Septia.",
   keywords: ["Backend Engineer", "AI Enthusiast", "FastAPI", "LLM Integration", "Next.js", "TypeScript", "Developer Portfolio", "Software Engineer"],
-  authors: [{ name: "Rafa'Na'ilah Septia" }],
-  metadataBase: new URL("https://www.ranaise.site"),
+  authors: [{ name: "Rafa'na'ilah Septia" }],
+  metadataBase: new URL("https://ranaise.site"),
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Rafa'Na'ilah Septia, Software Engineer Portfolio",
+    title: "Rafa'na'ilah Septia, Software Engineer Portfolio",
     description: "Backend systems, artificial intelligence projects, and interactive applications.",
-    url: "https://www.ranaise.site",
-    siteName: "Rafa'Na'ilah Septia Portfolio",
+    url: "https://ranaise.site",
+    siteName: "Rafa'na'ilah Septia Portfolio",
     type: "website",
     locale: "en_US",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Rafa'Na'ilah Septia portfolio preview" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Rafa'na'ilah Septia portfolio preview" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rafa'Na'ilah Septia, Software Engineer Portfolio",
+    title: "Rafa'na'ilah Septia, Software Engineer Portfolio",
     description: "Backend systems, artificial intelligence projects, and interactive applications.",
     images: ["/opengraph-image"],
   },
@@ -61,7 +61,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning className={`${spaceGrotesk.variable} ${inter.variable} ${instrumentSerif.variable}`}>
-      <body className="min-h-screen">
+      <body id="top" className="min-h-screen">
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
