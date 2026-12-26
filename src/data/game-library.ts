@@ -6,14 +6,16 @@ export type LibraryEntry = {
   theme?: string;
   mechanic?: string;
   current?: boolean;
+  illustration?: string;
+  note?: string;
   platform?: boolean;
   includes?: string[];
 };
 
 export const library: LibraryEntry[] = [
-  { title: "Mobile Legends: Bang Bang", genres: ["MOBA", "Strategy"], gameplay: ["Competitive", "Team play"], modes: ["Multiplayer"], current: true },
-  { title: "Sekai", genres: [], gameplay: [], platform: true, current: true },
-  { title: "Roblox", genres: [], gameplay: [], platform: true, current: true },
+  { title: "Mobile Legends: Bang Bang", genres: ["MOBA", "Strategy"], gameplay: ["Competitive", "Team play"], modes: ["Multiplayer"], current: true, illustration: "/games/art/shield.webp", note: "Peak rank · Mythical Honor" },
+  { title: "Sekai", genres: [], gameplay: [], platform: true, current: true, illustration: "/games/art/rocket.webp", note: "Playing and making games" },
+  { title: "Roblox", genres: [], gameplay: [], platform: true, current: true, illustration: "/games/art/island.webp", note: "Exploring virtual worlds" },
   { title: "Plato", genres: ["Casual"], gameplay: ["Social"], platform: true, includes: ["Werewolf", "Ludo", "Bowling", "Draw It", "Table Soccer"] },
   { title: "Finch", genres: ["Cozy"], gameplay: ["Self-care"], mechanic: "Completing daily goals" },
   { title: "Chess / Chess.com", genres: ["Strategy"], gameplay: ["Competitive", "Turn-based"] },

@@ -2,7 +2,8 @@
 export const collections = [
   {
     title: "One More Round",
-    intro: "For a few spare minutes, I’d pick a game where you can spot the move you want to try next time.",
+    image: "/games/art/fruit.webp",
+    intro: "Quick retries when you know exactly which move you’d change.",
     picks: [
       ["2048", "A crowded board makes the cost of one careless swipe obvious."],
       ["Fruit Ninja", "Missing a combo gives you a reason to change the angle of your next slice."],
@@ -11,7 +12,8 @@ export const collections = [
   },
   {
     title: "Better Together",
-    intro: "Three ways to communicate with friends, from planning a move together to trying to read a very rough sketch.",
+    image: "/games/art/together.webp",
+    intro: "For friends who like solving puzzles or guessing each other’s drawings.",
     picks: [
       ["It Takes Two", "Different abilities give each partner a piece of the solution."],
       ["A Way Out", "A split screen lets you watch your partner and time a shared escape."],
@@ -19,8 +21,9 @@ export const collections = [
     ],
   },
   {
-    title: "A Little Time to Unwind",
-    intro: "Small routines that can wait for you. Each of these offers a natural stopping point without a score to chase.",
+    title: "Time to Unwind",
+    image: "/games/art/farm.webp",
+    intro: "Quiet routines you can pick up again whenever you like.",
     picks: [
       ["Cats & Soup", "Watch the cats cook, upgrade a station and let the kitchen run."],
       ["Animal Crossing", "A walk to find something new for your collection can be enough for one visit."],
@@ -32,20 +35,22 @@ export const collections = [
 export const reviews = [
   {
     title: "Among Us",
+    image: "/games/art/clues.webp",
     genre: "Social deduction",
     mechanic: "Discuss evidence and vote on suspected impostors",
     theme: "Sabotage aboard a spaceship",
     mode: "Multiplayer",
     audience: "Check how chat is configured when strangers can join. Deception and cartoon eliminations are part of play.",
-    rationale: "A space setting and a list of shared tasks suggest co-op. That tag alone hides the conflict between roles. What matters in a meeting is whether the group trusts your account of the round.",
+    rationale: "The task list looks like co-op. But in a meeting, the person who helped you might be lying. That’s why I’d lead with social deduction.",
   },
   {
     title: "Good Pizza, Great Pizza",
+    image: "/games/art/pizza.webp",
     genre: "Restaurant simulation",
     mechanic: "Interpret orders, portion toppings and manage costs",
     theme: "A neighborhood pizzeria",
     mode: "Single player",
     audience: "Flag reading and time pressure for players looking for a completely unhurried session.",
-    rationale: "The illustrations make cozy a useful mood tag. Customers lose patience while you work, though, and the cost of each topping affects your earnings. Simulation better describes what the player manages.",
+    rationale: "I’d use cozy for the art style. You still have to read orders quickly and watch what each topping costs, so restaurant simulation fits the play itself.",
   },
 ] as const;

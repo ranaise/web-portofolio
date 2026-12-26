@@ -38,10 +38,10 @@ export default async function GamePage({ params }: Props) {
   const next = games[index + 1];
 
   const notes = [
-    ["How to play", game.controls],
-    ["Core loop", game.loop],
-    ["Design in play", game.design],
-    ["Progression", game.progression],
+    ["Controls", game.controls],
+    ["How to play", game.loop],
+    ["A detail to watch", game.design],
+    ["As you play", game.progression],
     ["Iteration", game.iteration],
     ["Testing", game.testing],
   ];
@@ -54,28 +54,13 @@ export default async function GamePage({ params }: Props) {
           <p className="section-kicker"><span>{creator.platform}</span><span>{game.gameplay}</span></p>
           <h1>{game.title}</h1>
           <p>{game.description.join(" ")}</p>
-          <p className="byline">I created and published this game on {creator.platform} as {creator.account}.</p>
+          <p className="byline">Created by Nai · {creator.platform} {creator.account}</p>
         </div>
         <GameMedia game={game} />
       </header>
-      <section className="games-row">
+      <section className="games-row" aria-label="Gameplay">
         <div>
-          <h2>Inside the game</h2>
-          <dl>
-            <div><dt>Genre</dt><dd>{game.genre}</dd></div>
-            <div><dt>Player mode</dt><dd>{game.mode}</dd></div>
-            <div><dt>Theme</dt><dd>{game.theme}</dd></div>
-            <div><dt>Mechanic</dt><dd>{game.mechanic}</dd></div>
-            <div><dt>Content notes</dt><dd>{game.considerations}</dd></div>
-          </dl>
-        </div>
-        <div>
-          {notes.map(([label, body]) => body && <div className="play-note" key={label}><h3>{label}</h3><p>{body}</p></div>)}
-        </div>
-      </section>
-      {game.screenshots.length > 0 && <section className="games-row">
-        <h2>From the game</h2>
-        <div className="game-stills">
+          {game.screenshots.length > 0 && <div className="game-stills">
           {game.screenshots.map(({ src, caption }) => (
             <figure key={src}>
               <PhotoLightbox className="still" images={[src]} title={game.title} description={<p>{caption}</p>}>
@@ -84,8 +69,22 @@ export default async function GamePage({ params }: Props) {
               <figcaption>{caption}</figcaption>
             </figure>
           ))}
+          </div>}
         </div>
-      </section>}
+        <div>
+          {notes.map(([label, body]) => body && <div className="play-note" key={label}><h2>{label}</h2><p>{body}</p></div>)}
+          <details>
+            <summary>Game details &amp; content notes</summary>
+          <dl>
+            <div><dt>Genre</dt><dd>{game.genre}</dd></div>
+            <div><dt>Player mode</dt><dd>{game.mode}</dd></div>
+            <div><dt>Theme</dt><dd>{game.theme}</dd></div>
+            <div><dt>Mechanic</dt><dd>{game.mechanic}</dd></div>
+            <div><dt>Content notes</dt><dd>{game.considerations}</dd></div>
+          </dl>
+          </details>
+        </div>
+      </section>
       <nav className="study-links" aria-label="Related games">
         {previous && <Link rel="prev" href={`/games/${previous.slug}`}><ArrowLeft /> Previous · {previous.title}</Link>}
         {next && <Link rel="next" href={`/games/${next.slug}`}>Next · {next.title} <ArrowRight /></Link>}
