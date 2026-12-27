@@ -1,0 +1,11 @@
+{
+  "name": "Rafa'na'ilah Septia",
+  "short_name": "Ranaise",
+  "start_url": "/",
+  "display": "browser",
+  "icons": [
+    { "src": "/icons/rn-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/icons/rn-512.png", "type": "image/png", "sizes": "512x512" },
+    { "src": "/icons/rn-maskable-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
+  ]
+}

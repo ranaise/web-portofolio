@@ -1,7 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
-  <title id="title">RN monogram</title>
-  <desc id="desc">The RN monogram used in the portfolio navigation, on a circular forest green background.</desc>
-  <circle cx="32" cy="32" r="29" fill="#24362b" />
-  <circle cx="32" cy="32" r="25.5" fill="none" stroke="#ad7655" stroke-width="1.2" />
-  <text x="32" y="40" text-anchor="middle" fill="#fffaf2" font-family="Georgia, Times New Roman, serif" font-size="23" font-weight="400" letter-spacing="-1.5">RN</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-labelledby="title">
+  <title id="title">Rafa'na'ilah Septia · RN monogram</title>
+  <path fill="#20392e" d="M0 21Q0 0 21 0H58A42 42 0 0 1 100 42V79Q100 100 79 100H42A42 42 0 0 1 0 58Z"/>
+  <path fill="#fff7e5" fill-rule="evenodd" d="
+    M10 14H35C51 14 59 20 59 30C59 39 53 44 43 46
+    C54 48 68 71 75 77V45Q75 38 66 38V35H87V38Q80 38 80 45V86H75
+    C67 84 54 64 46 54V76Q46 83 55 83V86H34V83Q41 83 41 76V56
+    Q41 49 30 49H29V63Q29 69 35 69V72H10V69Q17 69 17 63V23Q17 17 10 17Z
+    M29 18V45H32Q46 45 46 30Q46 18 34 18Z"/>
+  <path fill="#efb37c" d="M63 30C67 28 68 25 66 23C60 14 70 13 77 13C78 21 76 28 64 32Z"/>
 </svg>
