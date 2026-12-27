@@ -56,7 +56,6 @@ export interface EducationItem {
 export const navigationItems = [
   { label: "Home", href: "/" },
   { label: "Work", href: "/projects" },
-  { label: "Games", href: "/games" },
   { label: "Experience", href: "/experience" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/#contact" },

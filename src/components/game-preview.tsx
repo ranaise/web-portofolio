@@ -31,7 +31,7 @@ export function GamePreview({ title, video, thumbnail }: Pick<Game, "title" | "v
     player.current?.play().catch(() => setPlaying(false));
   }
 
-  const cover = <Image src={thumbnail} alt={title + " cover"} loading="eager" width={1080} height={1620} sizes="(max-width: 600px) 66vw, 310px" />;
+  const cover = <Image src={thumbnail} alt={title + " cover"} width={1080} height={1620} sizes="(max-width: 480px) 26vw, 120px" />;
   if (!video || failed) return <div className="game-print">{cover}</div>;
 
   return (
@@ -56,7 +56,7 @@ export function GamePreview({ title, video, thumbnail }: Pick<Game, "title" | "v
           onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
           onError={() => setFailed(true)} className={playing ? "is-playing" : ""} />
       </span>
-      <span className="print-label">{playing ? <Pause /> : <Play />} {playing ? "Pause" : "Preview"}</span>
+      <span className="print-label" aria-hidden="true">{playing ? <Pause /> : <Play />} {playing ? "Pause" : "Preview"}</span>
     </button>
   );
 }

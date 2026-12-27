@@ -3475,7 +3475,6 @@ body {
 .home-project-card .home-project-copy p { font-size: .86rem !important; }
 .home-project-card .home-project-copy { grid-template-rows: 1fr auto; }
 .home-project-card .case-action { font-size: .73rem; }
-.work-games-link { margin-top: 1.2rem; }
 .tech-marquee { filter: saturate(.68); }
 .practical-tools, .polling-entry { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--line); }
 .practical-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }

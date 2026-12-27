@@ -19,7 +19,6 @@ export function HomeSelectedWork() {
         const images = [project.screenshot, ...(project.mobileScreenshot ? [project.mobileScreenshot] : [])];
         return <Reveal key={project.id} delay={index * .08} className="home-project-card-wrap"><article className="home-project-card"><PhotoLightbox images={images} title={`${project.title} interface preview`} description={<p>{project.overview}</p>} className="home-project-media"><Image src={project.screenshot} alt={`${project.title} interface preview`} fill sizes="(max-width: 767px) calc(100vw - 40px), 30vw" className="object-contain" /><span className="project-card-index">0{index + 1}</span><span className="project-card-year">{project.year}</span></PhotoLightbox><div className="home-project-copy"><span className="project-card-icon" aria-hidden="true"><Icon /></span><div><h3>{project.title}</h3><p>{project.subtitle}</p></div><Link href={`/projects/${project.id}`} className="case-action">View project <ArrowUpRight /></Link></div></article></Reveal>;
       })}</div>
-      <Link href="/games" className="text-action work-games-link">Games I make and play <ArrowUpRight /></Link>
     </section>
   );
 }

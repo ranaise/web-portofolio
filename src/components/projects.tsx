@@ -73,13 +73,13 @@ export function Projects() {
   };
 
   return (
-    <section className="projects-carousel-page" aria-label="All projects">
+    <section className="projects-carousel-page" aria-label="Software projects">
       <BotanicalDecoration className="projects-carousel-botanical projects-carousel-botanical-right" />
       <BotanicalDecoration className="projects-carousel-botanical projects-carousel-botanical-left" />
 
       <header className="projects-carousel-header">
         <div>
-          <p className="section-kicker"><span>All projects</span></p>
+          <p className="section-kicker"><span>Software projects</span></p>
           <h1>Built across screens and systems</h1>
         </div>
         <p><strong>{String(projectsData.length).padStart(2, "0")}</strong> projects across backend engineering, applied AI and interactive applications.</p>
@@ -92,7 +92,7 @@ export function Projects() {
         tabIndex={0}
         onKeyDown={handleKeyDown}
         aria-roledescription="carousel"
-        aria-label="All projects"
+        aria-label="Software projects"
       >
         <div
           className={`project-carousel-viewport${isDragging ? " is-dragging" : ""}`}

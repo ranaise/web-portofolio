@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
 const scrollMotionSelectors = [
-  "main:not(.games-page) > section:not(.home-hero, .projects-carousel-page)",
+  "main > section:not(.home-hero, .projects-carousel-page)",
   "main > .route-page > *",
   ".project-dossier-signalbar",
   ".project-dossier-section",
