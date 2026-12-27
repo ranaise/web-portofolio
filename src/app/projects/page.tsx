@@ -6,7 +6,6 @@ import { GamePreview } from "@/components/game-preview";
 import { PhotoLightbox } from "@/components/photo-lightbox";
 import { Projects } from "@/components/projects";
 import { games } from "@/data/games";
-import "./work.css";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -42,7 +41,7 @@ export default function WorkPage() {
           ))}
         </section>
       </main>
-      <div className="work-footer"><Footer /></div>
+      <div className="docked-footer"><Footer /></div>
     </>
   );
 }

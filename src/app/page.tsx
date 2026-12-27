@@ -6,4 +6,18 @@ import { HomeExperiencePreview } from "@/components/home-experience-preview";
 import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
 
-export default function Home() { return <><Navbar /><main id="home"><Hero /><HomeToolkit /><HomeSelectedWork /><HomeExperiencePreview /><Contact /></main><Footer /></>; }
+export default function Home() {
+  return (
+    <>
+      <Navbar />
+      <main id="home">
+        <Hero />
+        <HomeToolkit />
+        <HomeSelectedWork />
+        <HomeExperiencePreview />
+        <Contact />
+      </main>
+      <div className="docked-footer"><Footer /></div>
+    </>
+  );
+}

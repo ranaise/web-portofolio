@@ -1,0 +1,120 @@
+/* The game covers line up with the project columns above. */
+.home-work-section {
+  scroll-margin-top: 4rem;
+  padding-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+.home-work-section .text-action { min-height: 44px; font-size: .72rem; letter-spacing: .07em; }
+.home-games {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: center;
+  margin-top: clamp(2rem, 3vw, 2.75rem);
+  padding-top: clamp(1.75rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--line);
+}
+.home-games h3 {
+  font: 400 clamp(2rem, 3vw, 2.75rem)/1.1 var(--font-serif);
+  letter-spacing: -.02em;
+}
+.clips-trigger { cursor: pointer; color: var(--forest); }
+.clips-trigger svg { width: .85rem; fill: currentColor; }
+.clips-trigger:hover { color: var(--cocoa); }
+.home-game {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.15rem, 2vw, 1.85rem);
+  padding: .25rem;
+  color: var(--foreground);
+}
+.home-game img {
+  width: clamp(84px, 8vw, 100px);
+  height: auto;
+  padding: .28rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 5px 12px #31221217;
+  transform: rotate(-3deg);
+}
+.home-game:nth-of-type(even) img { transform: rotate(3deg); }
+.home-game-info {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  color: var(--muted-foreground);
+  font-size: .88rem;
+}
+.home-game-info strong { font: 400 clamp(1.65rem, 2.2vw, 2rem)/1.08 var(--font-serif); color: var(--foreground); }
+.home-game .text-action { color: var(--forest); }
+.home-game:is(:hover, :focus-visible) .text-action { color: var(--cocoa); }
+@media (prefers-reduced-motion: no-preference) {
+  .home-game img { transition: transform .25s ease; }
+  .home-game:is(:hover, :focus-visible) img { transform: translateY(-3px); }
+  .home-game:is(:hover, :focus-visible) svg { transform: translate(3px, -3px); }
+}
+
+/* Use the open fourth slot when the software projects wrap to two columns. */
+@media (min-width: 768px) and (max-width: 900px) {
+  .home-work-section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .home-work-section .home-section-heading { grid-column: 1 / -1; margin-bottom: .75rem; }
+  .home-work-section .home-project-grid { display: contents; }
+  .home-games { grid-template-columns: 1fr; gap: .5rem; margin: 0; padding: .5rem .8rem; }
+  .home-games header { display: flex; align-items: center; gap: .6rem; justify-content: space-between; }
+  .home-game img { width: 78px; }
+  .home-game + .home-game { border-top: 1px solid var(--line); padding-top: 1rem; }
+}
+@media (max-width: 767px) {
+  .home-work-section .home-section-heading { position: relative; }
+  .home-work-section .home-project-copy { row-gap: .45rem; }
+  .home-work-section .home-section-heading .text-action { position: absolute; right: 0; top: -.5rem; }
+  .home-games { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1.25rem; padding-top: 1.3rem; }
+  .home-games header { display: flex; align-items: center; gap: .6rem; grid-column: 1 / -1; justify-content: space-between; }
+}
+@media (max-width: 599px) {
+  .home-games h3 { font-size: clamp(1.8rem, 8vw, 2rem); }
+  .home-game { flex-direction: column; text-align: center; gap: 1rem; }
+  .home-game img { width: min(32vw, 122px); }
+  .home-game-info { align-items: center; gap: .25rem; }
+}
+
+/* Portrait footage is only mounted while the viewer is open. */
+.clip-viewer {
+  grid-template-columns: minmax(0, 1fr);
+  width: min(400px, calc(100vw - 1.5rem), 100%);
+  max-width: none;
+  max-height: calc(100svh - 1.5rem);
+  overflow: auto;
+  gap: .65rem;
+  padding: .5rem .85rem;
+  background: var(--surface);
+  border-radius: .35rem;
+}
+.clip-viewer [data-slot="dialog-close"] { width: 44px; height: 44px; }
+.clip-picker { display: flex; gap: 1.25rem; padding-right: 2.75rem; }
+.clip-picker button {
+  min-height: 44px;
+  font: 400 1.5rem/1.1 var(--font-serif);
+  color: var(--muted-foreground);
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+}
+.clip-picker button[aria-pressed="true"] { color: var(--forest); border-color: currentColor; }
+.clip-viewer video {
+  display: block;
+  margin-inline: auto;
+  width: min(100%, min(70svh, 100svh - 10rem, 660px) * 5 / 9);
+  height: auto;
+  aspect-ratio: 5 / 9;
+  object-fit: contain;
+  background: #111713;
+}
+.clip-viewer .text-action { justify-self: center; min-height: 44px; font-size: .75rem; color: var(--forest); }
+@media (orientation: landscape) and (max-height: 550px) {
+  .clip-viewer { width: min(96vw, 490px); grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
+  .clip-viewer video { grid-area: 1 / 1 / 3; width: min(100%, (100svh - 3rem) * 5 / 9); }
+  .clip-picker { flex-direction: column; gap: .5rem; padding: 2rem 0 0; justify-self: center; }
+}

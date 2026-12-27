@@ -58,10 +58,6 @@ button.game-print { cursor: pointer; }
 }
 @media (max-width: 767px) {
   .work-extras { padding: 0 20px 2rem; }
-  /* Keep the back-to-top control clear of the carousel and play links. */
-  .work-footer { position: relative; }
-  .work-footer .back-to-top-float { position: absolute; top: .75rem; bottom: auto; }
-  .work-footer .site-footer { min-height: 68px; padding-right: 4rem; }
 }
 @media (max-width: 480px) {
   .work-extras { padding-inline: 16px; }

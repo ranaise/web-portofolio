@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./projects/work.css";
+import "@/components/home-selected-work.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ScrollMotion } from "@/components/scroll-motion";
 

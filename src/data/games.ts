@@ -2,6 +2,8 @@
 export interface Game {
   slug: string;
   title: string;
+  shortTitle: string;
+  gameplay: string;
   description: [string, string];
   playUrl: string;
   thumbnail: string;
@@ -13,6 +15,8 @@ export const games: Game[] = [
   {
     slug: "starpatch",
     title: "Starpatch: Cats vs Bugs!",
+    shortTitle: "Starpatch",
+    gameplay: "Lane defense",
     description: [
       "Place cats in four lanes to defend your ship.",
       "Choose between more firepower now and more energy for the next wave.",
@@ -25,6 +29,8 @@ export const games: Game[] = [
   {
     slug: "frostbite",
     title: "Frostbite: Run for Your Life!",
+    shortTitle: "Frostbite",
+    gameplay: "Endless runner",
     description: [
       "Steer a fox down an icy trail to outrun a wolf.",
       "Watch for barriers before you follow a line of coins.",

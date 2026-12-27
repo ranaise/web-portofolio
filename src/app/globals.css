@@ -955,7 +955,6 @@ body,
   .experience-page-content,
   .section-shell { padding-left: 28px; padding-right: 28px; }
   .home-project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .home-project-card-wrap:last-child { grid-column: 1 / -1; width: calc(50% - .5rem); }
   .experience-preview-grid { grid-template-columns: 1fr; }
   .experience-photo-collage { min-height: 390px; }
   .contact-block { align-items: flex-start; flex-direction: column; }
@@ -3548,4 +3547,11 @@ body {
 @media (max-width: 1023px) {
   .lightbox-stage-meta { right: 4rem; font-size: .65rem; }
   .lightbox-description { font-size: .85rem; }
+}
+
+@media (max-width: 900px) {
+  /* Keep the back-to-top control clear of the carousel and play links. */
+  .docked-footer { position: relative; }
+  .docked-footer .back-to-top-float { position: absolute; top: .75rem; bottom: auto; }
+  .docked-footer .site-footer { min-height: 68px; padding-right: 4rem; }
 }
