@@ -8,13 +8,14 @@ import { GameLibrary } from "@/components/game-library";
 import { GameMedia } from "@/components/game-media";
 import { PhotoLightbox } from "@/components/photo-lightbox";
 import { projectDetails } from "@/data";
-import { library } from "@/data/game-library";
+import { currentGames, library } from "@/data/game-library";
 import { creator, games } from "@/data/games";
 import { collections, reviews } from "@/data/editorial";
 
+const { mobileLegends, sekai, roblox } = currentGames;
 const starpatch = games.find(game => game.slug === "starpatch");
 const title = "Games & Playables";
-const description = "Play Starpatch and Frostbite on Sekai, browse my game library and see how I test interactive worlds.";
+const description = "Try the two games I published on Sekai, Starpatch and Frostbite, and browse the games I play and recommend.";
 const images = games.map(game => ({ url: game.thumbnail, alt: game.title, width: 1080, height: 1620 }));
 
 export const metadata: Metadata = {
@@ -38,7 +39,7 @@ function Simulator() {
         description={<p>The monitor and six scenes from the simulator I built and tested at Medusa Technology.</p>}>
         <Image src={simulator.image} width={1600} height={814} sizes="(max-width: 760px) 92vw, 510px" alt={simulator.alt} />
       </PhotoLightbox>
-      <p>I built and playtested 12 coding challenges across six 3D scenes. I checked that the animation matched the student’s output and reported bugs.</p>
+      <p>At Medusa Technology, I built and playtested 12 coding challenges across six 3D scenes. I checked the animations against each program’s output and reported bugs.</p>
       <details>
         <summary>Sample test · River crossing</summary>
         <ol>
@@ -62,22 +63,17 @@ export default function GamesPage() {
         <header className="games-intro">
           <div>
             <Kicker number="01">Games &amp; Playables</Kicker>
-            <h1>My game <em>shelf</em></h1>
-            <p>I play every day and make small games on Sekai. Here are two of mine, plus a few I’d recommend to friends.</p>
-            <div className="game-actions">
-              <a className="text-action" href="#featured">My games <ArrowDown /></a>
-              <a className="text-action" href="#library">Browse library <ArrowDown /></a>
-            </div>
+            <h1>What I make <em>&amp; play</em></h1>
           </div>
-          <div className="desk-print">
-            <BotanicalDecoration className="games-sprig" />
-            <Image src="/games/art/desk.webp" width={760} height={504} alt="Illustration of a handheld console and a sleeping cat by a sunny window" sizes="(max-width: 760px) 88vw, 500px" preload />
+          <div className="game-actions">
+            <a className="text-action" href="#featured">My games <ArrowDown /></a>
+            <a className="text-action" href="#library">Game library <ArrowDown /></a>
           </div>
         </header>
 
         <section id="featured">
           <header className="games-heading">
-            <div><Kicker number="02">Featured games</Kicker><h2>Made on Sekai</h2></div>
+            <h2 className="section-kicker"><span>02</span><span>Published on Sekai</span></h2>
             <p>{creator.account}</p>
           </header>
           <div className="game-pair">
@@ -96,16 +92,20 @@ export default function GamesPage() {
         </section>
 
         <section id="library">
-          <Kicker number="03">Game library</Kicker>
-          <h2>Currently playing</h2>
-          <ul className="current-games">
-            {library.filter(game => game.current).map(game => (
-              <li key={game.title}>
-                {game.illustration && <Image src={game.illustration} width={240} height={240} sizes="100px" alt="" />}
-                <div><h3>{game.title}</h3><p>{game.note}</p></div>
-              </li>
-            ))}
-          </ul>
+          <div className="playing-intro">
+            <div>
+              <Kicker number="03">Game library</Kicker>
+              <h2>What I’m playing</h2>
+              <p>
+                I play every day, from ranked matches in <a href={mobileLegends.url}>Mobile Legends</a> to
+                shorter sessions on <a href={sekai.url}>{sekai.title}</a> and <a href={roblox.url}>{roblox.title}</a>.
+              </p>
+            </div>
+            <figure className="rank-print">
+              <Image src="/games/library/mobile-legends.webp" width={768} height={288} sizes="(max-width: 480px) 46vw, 255px" alt={mobileLegends.title} />
+              <figcaption>Highest rank<strong>{mobileLegends.highestRank}</strong></figcaption>
+            </figure>
+          </div>
           <details className="library-drawer">
             <summary>Browse all {library.length} titles</summary>
             <GameLibrary />
@@ -114,12 +114,13 @@ export default function GamesPage() {
 
         <section>
           <Kicker number="04">Collections</Kicker>
-          <h2>My picks</h2>
+          <h2>Games I recommend</h2>
           <div className="collections">
             {collections.map(collection => (
               <details key={collection.title}>
                 <summary>
-                  <Image src={collection.image} width={760} height={504} sizes="(max-width: 600px) 92vw, 355px" alt="" />
+                  <Image src={collection.cover.src} width={collection.cover.width} height={collection.cover.height}
+                    sizes="(max-width: 680px) 90vw, (max-width: 1220px) 33vw, 400px" alt={collection.cover.title} />
                   <span>{collection.title}</span>
                   <small>{collection.intro}</small>
                 </summary>
@@ -127,17 +128,21 @@ export default function GamesPage() {
               </details>
             ))}
           </div>
+          <p className="art-credit">
+            These picks are unofficial and aren’t endorsed by Supercell.{" "}
+            <a href="https://supercell.com/en/fan-content-policy/">Fan Content Policy</a>
+          </p>
         </section>
 
         <div className="game-notebook">
           <section>
             <Kicker number="05">Content review</Kicker>
-            <h2>Behind the tags</h2>
-            <p>These are my own notes on how I’d label a game and what I’d want to know before playing.</p>
+            <h2>How I’d tag a game</h2>
+            <p>Two examples from my library and a sample edit for my own game, Starpatch.</p>
             {reviews.map(review => (
               <details key={review.title} className="review">
                 <summary>
-                  <Image src={review.image} width={240} height={240} sizes="80px" alt="" />
+                  <Image src={review.image} width={420} height={236} sizes="130px" alt={review.alt} />
                   <span>{review.title}<small>{review.genre}</small></span>
                 </summary>
                 <p>{review.rationale}</p>
@@ -151,26 +156,28 @@ export default function GamesPage() {
             ))}
             {starpatch && <details className="review">
               <summary>
-                <Image src={starpatch.screenshots.at(-1)?.src ?? starpatch.thumbnail} width={600} height={1080} sizes="80px" alt="" />
+                <span className="listing-stills">
+                  {starpatch.screenshots.map(shot => <Image key={shot.src} src={shot.src} width={600} height={1080} sizes="50px" alt="" />)}
+                </span>
                 <span>Starpatch<small>Sample listing edit</small></span>
               </summary>
               <dl>
                 <div><dt>Before</dt><dd>Action · Fight space bugs with cats.</dd></div>
                 <div><dt>After</dt><dd>Strategy · Spend energy to place cats in lanes and stop bugs from reaching your ship.</dd></div>
               </dl>
-              <p>The cats fire on their own. Your job is deciding where to put them and when to spend energy.</p>
+              <p>The cats fire on their own. The player decides where to put them and when to spend energy.</p>
             </details>}
           </section>
           <Simulator />
         </div>
 
         <section className="offscreen-note">
-          <Image src="/games/art/headphones.webp" width={480} height={480} sizes="(max-width: 600px) 105px, 195px" alt="" />
           <div>
-            <Kicker number="07">Internet culture</Kicker>
-            <h2>Between matches</h2>
-            <p>I rate anime on MyAnimeList, catch up on WEBTOON and follow gaming memes from TikTok to Discord. I also make social posts of my own.</p>
+            <Kicker number="07">Beyond games</Kicker>
+            <h2>Anime &amp; online culture</h2>
           </div>
+          <p>I rate anime on MyAnimeList and read WEBTOON regularly. I also follow gaming communities, keep up with memes on TikTok and Discord, and make social posts of my own.</p>
+          <BotanicalDecoration className="games-sprig" />
         </section>
       </div>
       <Contact number="08" message="I’m open to work in games, software and content." />

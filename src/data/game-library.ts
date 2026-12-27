@@ -6,16 +6,24 @@ export type LibraryEntry = {
   theme?: string;
   mechanic?: string;
   current?: boolean;
-  illustration?: string;
-  note?: string;
+  url?: string;
+  highestRank?: string;
   platform?: boolean;
   includes?: string[];
 };
 
+export const currentGames = {
+  mobileLegends: {
+    title: "Mobile Legends: Bang Bang", genres: ["MOBA", "Strategy"],
+    gameplay: ["Competitive", "Team play"], modes: ["Multiplayer"],
+    url: "https://www.mobilelegends.com/", highestRank: "Mythical Honor",
+  },
+  sekai: { title: "Sekai", genres: [], gameplay: [], platform: true, url: "https://sekai.ai/" },
+  roblox: { title: "Roblox", genres: [], gameplay: [], platform: true, url: "https://www.roblox.com/" },
+} satisfies Record<string, LibraryEntry>;
+
 export const library: LibraryEntry[] = [
-  { title: "Mobile Legends: Bang Bang", genres: ["MOBA", "Strategy"], gameplay: ["Competitive", "Team play"], modes: ["Multiplayer"], current: true, illustration: "/games/art/shield.webp", note: "Peak rank · Mythical Honor" },
-  { title: "Sekai", genres: [], gameplay: [], platform: true, current: true, illustration: "/games/art/rocket.webp", note: "Playing and making games" },
-  { title: "Roblox", genres: [], gameplay: [], platform: true, current: true, illustration: "/games/art/island.webp", note: "Exploring virtual worlds" },
+  ...Object.values(currentGames).map(game => ({ ...game, current: true })),
   { title: "Plato", genres: ["Casual"], gameplay: ["Social"], platform: true, includes: ["Werewolf", "Ludo", "Bowling", "Draw It", "Table Soccer"] },
   { title: "Finch", genres: ["Cozy"], gameplay: ["Self-care"], mechanic: "Completing daily goals" },
   { title: "Chess / Chess.com", genres: ["Strategy"], gameplay: ["Competitive", "Turn-based"] },

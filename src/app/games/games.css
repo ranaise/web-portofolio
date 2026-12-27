@@ -23,7 +23,7 @@
 .games-wrap .text-action { color: var(--forest); font-size: .75rem; letter-spacing: .06em; }
 .games-wrap :is(a:hover, summary:hover, button:hover) { color: var(--cocoa); }
 .games-wrap .section-kicker span, .games-wrap .chapter-label { font-size: .73rem; }
-.games-intro, .game-overview, .games-row {
+.game-overview, .games-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
@@ -33,8 +33,9 @@
 .game-actions { margin-top: 1rem; justify-content: flex-start; }
 .game-actions a:first-child { border-bottom: 1px solid var(--forest); }
 .game-actions a:hover svg { transform: translateY(3px); }
-.games-heading { align-items: end; margin-bottom: 2rem; }
-.games-heading h2 { margin-bottom: 0; }
+.games-heading { margin-bottom: 1.25rem; }
+.games-heading h2.section-kicker { margin: 0; font: 600 .75rem/1.4 var(--font-space); letter-spacing: .12em; }
+.games-heading > p { font-family: var(--font-heading); color: var(--forest); font-size: .95rem; }
 .game-pair article p:not(.chapter-label) { font-size: .93rem; line-height: 1.65; }
 .game-media { display: grid; justify-items: center; gap: .6rem; }
 .games-wrap .photo-lightbox-trigger { height: auto; }
@@ -85,6 +86,7 @@
   list-style: none;
 }
 .games-wrap summary::-webkit-details-marker { display: none; }
+.games-wrap summary:focus-visible { outline: 2px solid var(--forest); outline-offset: 4px; }
 .games-wrap summary::after { content: "+"; font: 1.5rem var(--font-sans); color: var(--cocoa); }
 .games-wrap details[open] summary::after { content: "−"; }
 .games-wrap details { margin-top: .7rem; }
@@ -123,30 +125,11 @@
 .games-wrap .game-media > a { background: var(--forest); color: var(--on-accent); padding-inline: 1.3rem; min-height: 48px; border: none; margin-top: .75rem; }
 .games-wrap .game-media > a:hover { background: var(--forest-deep); color: var(--on-accent); }
 
-/* The opening print and the two game spreads */
-.games-intro { grid-template-columns: 1.05fr 1fr; }
-.games-intro h1 + p { max-width: 27rem; margin-top: 1.15rem; }
-.desk-print {
-  position: relative;
-  width: 94%;
-  transform: rotate(2deg);
-  border: 1px solid var(--line);
-  padding: .62rem;
-  background: var(--surface);
-  box-shadow: 0 6px 16px #30241412;
-}
-.desk-print::before {
-  content: "";
-  position: absolute;
-  width: 26%;
-  height: 9%;
-  top: -4%;
-  left: 37%;
-  background: #dbc59ac4;
-  transform: rotate(-5deg);
-}
-.games-sprig { position: absolute; right: -15%; bottom: -10%; width: 24%; color: var(--cocoa); opacity: .6; pointer-events: none; }
-.games-heading > p { font-family: var(--font-heading); color: var(--forest); font-size: 1rem; }
+/* Game covers and screenshots */
+.games-intro { display: flex; align-items: flex-end; gap: .8rem 1.5rem; flex-wrap: wrap; justify-content: space-between; }
+.games-intro h1 { font-size: clamp(3rem, 7vw, 6.3rem); }
+.games-intro .game-actions { margin: 0 0 .55rem; }
+#featured { padding-top: 1.5rem; }
 .game-pair, .game-stills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 3.2vw, 3rem); }
 .game-pair article {
   display: grid;
@@ -181,24 +164,45 @@
 .games-wrap .game-pair .game-media > a { margin: 0; }
 .game-blurb { display: flex; flex-direction: column; flex: 1; padding-top: 1.4rem; }
 .game-blurb h3 { margin: .55rem 0 .8rem; }
+.game-blurb h3 a:focus-visible { outline: 2px solid var(--forest); }
 .game-blurb h3 + p { margin-bottom: 1.2rem; max-width: 49ch; }
 .game-pair .detail-link { justify-self: start; min-height: 48px; }
 .game-overview .game-media { text-align: center; }
 
-/* Titles in rotation and the complete, searchable list */
-.current-games, .collections { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(1rem, 2.2vw, 2rem); }
-.current-games { margin-bottom: 1.75rem; }
-.current-games li { display: flex; gap: 1rem; align-items: center; }
-.current-games img { width: clamp(4rem, 6.7vw, 6rem); height: auto; border-radius: 4px; }
-.current-games h3 { font-size: clamp(1.48rem, 2vw, 1.9rem); margin-bottom: .4rem; }
-.current-games p { font-size: .87rem; line-height: 1.4; }
+/* Personal library */
+.playing-intro, .offscreen-note {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 5%;
+  align-items: center;
+}
+.playing-intro { margin-bottom: 2rem; }
+.playing-intro h2 { margin-bottom: 1rem; }
+.playing-intro p { max-width: 46ch; }
+.playing-intro a, .art-credit a { color: var(--forest); text-decoration: underline; text-underline-offset: .22em; }
+.rank-print {
+  display: flex;
+  align-items: center;
+  gap: 4%;
+  padding: 6% 4%;
+  color: #fffaf2;
+  background: #24362b;
+  outline: 1px solid #cdbba777;
+  outline-offset: -7px;
+}
+.rank-print img { width: 52%; height: auto; }
+.rank-print figcaption, .rank-print strong { text-wrap: balance; }
+.rank-print figcaption { font: 500 .75rem/1.4 var(--font-heading); letter-spacing: .08em; text-transform: uppercase; }
+.rank-print strong { display: block; margin-top: .35rem; font: 400 clamp(1.65rem, 2.6vw, 2.35rem)/1.1 var(--font-serif); color: inherit; text-transform: none; letter-spacing: normal; }
 .library-drawer { border-block: 1px solid var(--line); }
 .library-drawer summary { padding: .3rem 0; }
 .catalog { padding: 1rem 0; }
 #library { border-bottom: 0; padding-bottom: 0; }
 #library + section { border-top: 0; }
 
-/* Illustrated collections and field notes */
+/* Match the height of the three original publisher images without cropping. */
+.collections { display: grid; grid-template-columns: 1.33fr 1.78fr 1.9fr; gap: clamp(1rem, 2vw, 2rem); }
+.art-credit { margin-top: 1.65rem; font-size: .8rem; }
 .collections details { margin: 0; }
 .collections summary {
   display: grid;
@@ -207,7 +211,7 @@
   gap: .6rem;
 }
 .collections img { grid-column: 1 / -1; width: 100%; height: auto; margin-bottom: .55rem; }
-.collections summary span, .review summary span { font: 400 clamp(1.68rem, 2.4vw, 2.2rem)/1.12 var(--font-serif); }
+.collections summary span, .review summary span:not(.listing-stills) { font: 400 clamp(1.68rem, 2.4vw, 2.2rem)/1.12 var(--font-serif); }
 .collections summary::after { grid-area: 2 / 2; }
 .collections small, .review small { display: block; font: 400 .93rem/1.55 var(--font-sans); color: var(--muted-foreground); }
 .collections small { grid-column: 1 / -1; }
@@ -219,32 +223,39 @@
 .game-notebook details + details { border-top: 0; }
 .game-notebook details[open] { padding-bottom: 1rem; }
 .review summary { padding-block: .95rem; }
-.review summary span { font-size: clamp(1.45rem, 2.1vw, 1.85rem); flex: 1; }
-.review summary img { width: clamp(3.6rem, 5.2vw, 5rem); height: auto; aspect-ratio: 1; object-fit: cover; }
+.review summary span:not(.listing-stills) { font-size: clamp(1.45rem, 2.1vw, 1.85rem); flex: 1; }
+.review summary > img, .listing-stills { width: 27%; height: auto; }
+.listing-stills { display: flex; justify-content: center; gap: 4%; background: var(--raised); }
+.listing-stills img { width: 32%; height: auto; }
 .review small { font-size: .85rem; margin-top: .25rem; }
 .review dl { margin-top: 1rem; }
 .review dl div { display: grid; grid-template-columns: 6rem 1fr; gap: .75rem; }
 .simulator-print { width: 100%; margin-bottom: 1rem; border: 1px solid var(--line); padding: .45rem; background: var(--surface); }
 .simulator-print img { width: 100%; height: auto; }
 .simulator-notes .game-actions { margin-top: .55rem; }
-.offscreen-note { display: flex; align-items: center; gap: 5%; }
-.offscreen-note img { width: 18%; max-width: 195px; border: 7px solid var(--surface); box-shadow: 0 2px 10px #321b1121; transform: rotate(-3deg); }
-.offscreen-note p { max-width: 60ch; }
-.offscreen-note h2 { margin-bottom: .85rem; }
+.offscreen-note { position: relative; }
+.games-sprig { position: absolute; left: 41%; width: 8%; max-height: 85%; color: var(--cocoa); opacity: .55; pointer-events: none; }
+.offscreen-note h2 { margin-bottom: 0; font-size: clamp(2.2rem, 3.6vw, 3.25rem); }
 @media (max-width: 960px) {
   .catalog-filters { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .games-intro { gap: 2rem; }
+  .games-intro .game-actions { margin: 0; }
   .game-notebook { gap: 4%; }
-  .current-games li { gap: .65rem; }
+  .rank-print { gap: 1%; padding-inline: 3%; }
+  .games-sprig { display: none; }
   .games-wrap .game-pair .game-media > a { padding-inline: .85rem; }
   .game-pair .game-print { width: 49%; }
   .game-extra { width: 41%; }
 }
 @media (max-width: 760px) {
-  .games-intro, .games-row, .game-notebook, .game-study .game-overview { grid-template-columns: 1fr; gap: 1.7rem; }
-  .games-intro h1 { font-size: clamp(3rem, 13.8vw, 5rem); }
-  .games-intro h1 + p { margin-top: .8rem; }
-  .desk-print { max-width: 430px; width: 94%; padding: .45rem; }
+  .playing-intro, .offscreen-note, .games-row, .game-notebook, .game-study .game-overview { grid-template-columns: 1fr; gap: 1.7rem; }
+  .games-intro h1 { font-size: clamp(2.6rem, 11.5vw, 4.7rem); }
+  .games-wrap > .games-intro { padding-bottom: 1.5rem; }
+  .playing-intro p { max-width: none; }
+  .rank-print { max-width: 490px; padding-block: 1.5rem; gap: 3%; }
+  .rank-print strong { font-size: clamp(1.5rem, 6.5vw, 2.2rem); }
+  .rank-print figcaption { font-size: .7rem; }
+  .collections { gap: .85rem; }
+  .collections summary span { font-size: 1.5rem; }
   .game-study .games-row { grid-template-columns: 1fr; }
   .catalog li { grid-template-columns: 1fr auto; line-height: 1.45; }
   .catalog li span:nth-child(2) { grid-area: 2 / 1 / 3 / -1; }
@@ -253,8 +264,7 @@
   .game-study { padding-top: 1rem; }
   .games-wrap .game-overview .game-media { max-width: 250px; }
   .game-overview h1 { font-size: 3.35rem; }
-  .current-games { grid-template-columns: 1fr; }
-  .current-games li { gap: 1rem; }
+  .offscreen-note { gap: 1rem; }
   .game-notebook { gap: 2.2rem; }
 }
 @media (max-width: 680px) {
@@ -269,22 +279,17 @@
   .catalog-filters { gap: .5rem; }
   .catalog-filters label, .catalog-filters select:first-of-type { grid-column: 1 / -1; }
   .catalog-filters select { padding-inline: .35rem; }
-  .collections { gap: 0; }
-  .collections details { padding-block: 1rem; border-top: 1px solid var(--line); }
-  .collections summary { grid-template-columns: 35% 1fr auto; gap: .4rem .8rem; }
-  .collections img { grid-column: 1; margin: 0; }
-  .collections summary::after { grid-area: 1 / 3; }
-  .collections small { margin-top: .35rem; }
-  .offscreen-note { display: grid; grid-template-columns: 1fr 28%; }
-  .offscreen-note div { display: contents; }
-  .offscreen-note img { grid-area: 1 / 2 / 3; width: 100%; border-width: 4px; }
-  .offscreen-note h2 { margin: .4rem 0 0; font-size: 2.25rem; }
-  .offscreen-note p:last-child { grid-column: 1 / -1; margin-top: 1rem; }
+  .collections { gap: 1.55rem; }
+  .collections img { margin-bottom: .25rem; }
+  .collections summary span { font-size: 1.9rem; }
+  .collections summary { gap: .35rem; }
+  .art-credit { font-size: .78rem; }
+  .review summary { gap: .8rem; }
   .games-row dl div { grid-template-columns: 6.5rem 1fr; }
 }
 @media (max-width: 360px) {
   .games-wrap .game-pair .game-media > a { padding-inline: .55rem; }
-  .collections summary { gap: .55rem; }
+  .rank-print img { width: 48%; }
 }
 .game-study .play-note h2 { font-size: clamp(1.85rem, 2.4vw, 2.3rem); margin: 0 0 .6rem; }
 .game-study .play-note + .play-note { margin-top: 1.45rem; }

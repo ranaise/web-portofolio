@@ -30,8 +30,8 @@ export const games: Game[] = [
     playUrl: "https://sekai.ai/play/9fd08a82-8ff9-4cb0-b069-e2dcbf342ca8",
     title: "Starpatch: Cats vs Bugs!",
     description: [
-      "Line up your cats to defend a spaceship from waves of bugs.",
-      "You can spend energy on firepower or put Volt to work generating more for the next wave.",
+      "Place cats in four lanes to defend your spaceship from bugs.",
+      "Spend your energy on another shooter or save a spot for Volt, a cat who makes more energy.",
     ],
     thumbnail: "/games/starpatch.webp",
     video: "/games/starpatch.mp4",
@@ -56,7 +56,7 @@ export const games: Game[] = [
     title: "Frostbite: Run for Your Life!",
     description: [
       "Guide a fox down an icy trail as a wolf gives chase.",
-      "Each line of coins can lure you away from the safest route through the barriers.",
+      "Following the coins can take you straight into a barrier, so sometimes it’s worth missing a few.",
     ],
     thumbnail: "/games/frostbite.webp",
     video: "/games/frostbite.mp4",
