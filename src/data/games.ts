@@ -11,6 +11,10 @@ export interface Game {
   screenshots: string[];
 }
 
+// Each folder uses the first eight characters of the published Sekai version ID.
+const starpatchMedia = "/games/starpatch-b26daf99";
+const frostbiteMedia = "/games/frostbite-70691d1c";
+
 export const games: Game[] = [
   {
     slug: "starpatch",
@@ -18,13 +22,17 @@ export const games: Game[] = [
     shortTitle: "Starpatch",
     gameplay: "Lane defense",
     description: [
-      "Place cats in four lanes to defend your ship.",
-      "Choose between more firepower now and more energy for the next wave.",
+      "Line up a crew of cats to stop waves of bugs.",
+      "Bolt fires down a single lane, while Sunny generates energy for your next recruit.",
     ],
     playUrl: "https://sekai.ai/play/9fd08a82-8ff9-4cb0-b069-e2dcbf342ca8",
-    thumbnail: "/games/starpatch.webp",
-    video: "/games/starpatch.mp4",
-    screenshots: ["/games/fight.webp", "/games/brief.webp"],
+    thumbnail: `${starpatchMedia}/cover.webp`,
+    video: `${starpatchMedia}/gameplay.mp4`,
+    screenshots: [
+      `${starpatchMedia}/arcade.webp`,
+      `${starpatchMedia}/story-map.webp`,
+      `${starpatchMedia}/crew.webp`,
+    ],
   },
   {
     slug: "frostbite",
@@ -32,12 +40,16 @@ export const games: Game[] = [
     shortTitle: "Frostbite",
     gameplay: "Endless runner",
     description: [
-      "Steer a fox down an icy trail to outrun a wolf.",
-      "Watch for barriers before you follow a line of coins.",
+      "Snowboard down Frozen Summit as Ember, an Arctic fox on the run from a yeti.",
+      "Duck under gates, lean into sharp turns and ride zip lines across the gaps.",
     ],
     playUrl: "https://sekai.ai/play/869cf6a8-10b6-4461-93f4-32080412df04",
-    thumbnail: "/games/frostbite.webp",
-    video: "/games/frostbite.mp4",
-    screenshots: ["/games/ride.webp", "/games/guide.webp"],
+    thumbnail: `${frostbiteMedia}/cover.webp`,
+    video: `${frostbiteMedia}/gameplay.mp4`,
+    screenshots: [
+      `${frostbiteMedia}/jump.webp`,
+      `${frostbiteMedia}/zipline.webp`,
+      `${frostbiteMedia}/ember.webp`,
+    ],
   },
 ];
