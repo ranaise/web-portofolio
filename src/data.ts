@@ -1,6 +1,7 @@
 export interface ProjectItem {
   id: string;
   title: string;
+  searchTitle: string;
   subtitle: string;
   year: string;
   overview: string;
@@ -137,9 +138,10 @@ export const projectsData: ProjectItem[] = [
   {
     id: "ai-moderator-2026",
     title: "AI Moderator",
+    searchTitle: "AI Moderator for OpenSim Chat",
     subtitle: "AI-Assisted Chat Moderation for Virtual Worlds",
     year: "2026",
-    overview: "I built a system that checks public chat in a virtual world, applies moderation rules and shows the results on a monitoring dashboard.",
+    overview: "AI Moderator checks public chat in OpenSim against moderation rules and uses a local language model to assess messages that need more context.",
     contribution: "I connected the in-world objects to FastAPI, built the Flet dashboard and manually reviewed moderation decisions.",
     technologies: ["LSL", "Python", "FastAPI", "Flet", "HTTP/JSON", "Ollama", "Qwen"],
     github: "",
@@ -150,9 +152,10 @@ export const projectsData: ProjectItem[] = [
   {
     id: "medusa-simulator-2026",
     title: "MEDUSA Algorithm Simulator",
+    searchTitle: "MEDUSA Algorithm Simulator",
     subtitle: "Interactive Algorithm Learning Platform for Virtual Worlds",
     year: "2026",
-    overview: "Built an interactive algorithm-learning simulator combining a web interface, FastAPI backend, code evaluation, scoring, and actual-result playback inside Firestorm/OpenSim scenes.",
+    overview: "A FastAPI backend evaluates code for 12 programming challenges and plays back the results across six 3D scenes in OpenSim.",
     contribution: "Worked across safe code execution, structured evaluators, attempt state, ACK and timeout handling, scene control, and virtual-world animation playback.",
     technologies: ["Python", "FastAPI", "LSL", "Firestorm/OpenSim", "State Machines", "HTTP/JSON"],
     github: "",
@@ -163,6 +166,7 @@ export const projectsData: ProjectItem[] = [
   {
     id: "nexevent-2026",
     title: "NexEvent",
+    searchTitle: "NexEvent Campus Event Platform",
     subtitle: "Campus Event Management Platform",
     year: "2026",
     overview: "Students can find nearby campus events, join a waitlist and check in with a QR code. Organizers can manage registrations from a dashboard.",
@@ -177,9 +181,10 @@ export const projectsData: ProjectItem[] = [
   {
     id: "gpt-ner-2026",
     title: "GPT-NER",
+    searchTitle: "GPT-NER for Named Entity Recognition",
     subtitle: "LLM-based Named Entity Recognition Application",
     year: "2026",
-    overview: "Implemented an LLM-based Named Entity Recognition application using Python, Streamlit, Llama 3, and Groq API.",
+    overview: "I built a Python and Streamlit app that uses Llama 3 through the Groq API to identify named entities in text.",
     contribution: "Engineered prompt pipelines utilizing LangChain, integrated Llama 3 via Groq API, and configured Streamlit interface inputs.",
     technologies: ["Python", "Streamlit", "Llama 3", "Groq API"],
     github: "https://github.com/ranaise/GPT-NER",
@@ -190,9 +195,10 @@ export const projectsData: ProjectItem[] = [
   {
     id: "posyandu-pintar",
     title: "Posyandu Pintar",
+    searchTitle: "Posyandu Pintar Child Growth Tracker",
     subtitle: "Child Growth Monitoring System with LLM Insights",
     year: "2026",
-    overview: "Developed a child growth monitoring system with LLM-powered health insights using Next.js and TypeScript.",
+    overview: "I worked on a child growth tracker that combines interactive charts with AI-generated insights using Next.js and TypeScript.",
     contribution: "Co-authored Next.js interactive chart wrappers, established TypeScript type contracts, and parsed JSON payload structures.",
     technologies: ["Next.js", "TypeScript", "LLM"],
     github: "https://github.com/ranaise/Posyandu_Pintar",
@@ -203,9 +209,10 @@ export const projectsData: ProjectItem[] = [
   {
     id: "microplast-2026",
     title: "Microplast",
+    searchTitle: "Microplast Detection with OpenCV",
     subtitle: "Automatic Microplastic Detection Web Application",
     year: "2026",
-    overview: "Developed a web for automatic microplastic detection and measurement using Python, Streamlit, and OpenCV.",
+    overview: "I used Python and OpenCV to detect and measure microplastics in images and built a Streamlit dashboard to display the results.",
     contribution: "Built image preprocessing pipelines using OpenCV, implemented PyTorch model checkpoints, and designed the Streamlit dashboard layout.",
     technologies: ["Python", "Streamlit", "OpenCV"],
     github: "https://github.com/ranaise/MicroPlast",
@@ -216,9 +223,10 @@ export const projectsData: ProjectItem[] = [
   {
     id: "my-dormitory-2025",
     title: "My Dormitory",
+    searchTitle: "My Dormitory Management App",
     subtitle: "Dormitory Management System",
     year: "2025",
-    overview: "Developed a dormitory management system featuring QR-based attendance, resident management, and real-time monitoring using Flutter, Laravel, and MySQL.",
+    overview: "I built a Flutter app with a Laravel backend for room allocation, resident records and QR code attendance in student dormitories.",
     contribution: "Designed allocation matrix routes in Laravel, structured MySQL query indexes, and built the mobile client using Flutter.",
     technologies: ["Flutter", "Laravel", "MySQL"],
     github: "https://github.com/ranaise/mydormitory",
@@ -229,9 +237,10 @@ export const projectsData: ProjectItem[] = [
   {
     id: "telyutalks-2025",
     title: "TelyuTalks",
+    searchTitle: "TelyuTalks Campus Q&A Platform",
     subtitle: "Campus Q&A Platform",
     year: "2025",
-    overview: "Developed a campus Q&A platform with voting and moderation feature using Spring Boot and MySQL.",
+    overview: "Students can ask questions, vote and report posts on this campus forum. I worked on the Spring Boot backend and MySQL database.",
     contribution: "Configured API transaction paths in Spring Boot, co-designed relational tables in MySQL, and mapped query logs.",
     technologies: ["Spring Boot", "MySQL"],
     github: "https://github.com/ranaise/Telyutalks",

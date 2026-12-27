@@ -2,12 +2,16 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-export const alt = "Rafa'na'ilah Septia, backend engineer and AI enthusiast portfolio";
+export const alt = "Ranaise, the backend engineering and applied AI portfolio of Rafa'na'ilah Septia";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function Image() {
-  const portrait = await readFile(join(process.cwd(), "public/projects/about-profile.png"));
+  const [portrait, logo] = await Promise.all([
+    readFile(join(process.cwd(), "public/projects/about-profile.png")),
+    readFile(join(process.cwd(), "public/icons/rn-192.png")),
+  ]);
+  const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
   const portraitSrc = `data:image/png;base64,${portrait.toString("base64")}`;
 
   return new ImageResponse(
@@ -103,24 +107,7 @@ export default async function Image() {
             gap: 16,
           }}
         >
-          <div
-            style={{
-              display: "flex",
-              width: 62,
-              height: 62,
-              alignItems: "center",
-              justifyContent: "center",
-              border: "2px solid #ad7655",
-              borderRadius: 31,
-              background: "#24362b",
-              color: "#fffaf2",
-              fontSize: 20,
-              fontWeight: 700,
-              letterSpacing: 2,
-            }}
-          >
-            RN
-          </div>
+          <img src={logoSrc} alt="" width={62} height={62} style={{ width: 62, height: 62 }} />
           <div
             style={{
               display: "flex",
@@ -131,7 +118,7 @@ export default async function Image() {
               letterSpacing: 4,
             }}
           >
-            PORTFOLIO
+            RANAISE.SITE
           </div>
         </div>
 
@@ -155,7 +142,7 @@ export default async function Image() {
               letterSpacing: 4,
             }}
           >
-            BACKEND ENGINEER AND AI ENTHUSIAST
+            BACKEND ENGINEERING &amp; APPLIED AI
           </div>
           <div
             style={{
@@ -163,7 +150,7 @@ export default async function Image() {
               flexDirection: "column",
               marginTop: 18,
               color: "#24362b",
-              fontSize: 66,
+              fontSize: 75,
               lineHeight: 0.98,
               letterSpacing: -2,
             }}
@@ -182,7 +169,7 @@ export default async function Image() {
               lineHeight: 1.35,
             }}
           >
-            Building reliable backends, AI tools, and interactive systems.
+            From real-time attendance APIs to AI moderation in virtual worlds.
           </div>
         </div>
 
@@ -205,25 +192,25 @@ export default async function Image() {
           <span style={{ display: "flex", width: 4, height: 4, borderRadius: 2, background: "#ad7655" }} />
           <span>MEDUSA SIMULATOR</span>
           <span style={{ display: "flex", width: 4, height: 4, borderRadius: 2, background: "#ad7655" }} />
-          <span>TELYUTALKS</span>
+          <span>NEXEVENT</span>
         </div>
 
         <div
           style={{
             position: "absolute",
             top: 92,
-            right: 112,
+            right: 97,
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            width: 190,
+            width: 237,
           }}
         >
           <div
             style={{
               display: "flex",
-              width: 170,
-              height: 228,
+              width: 226,
+              height: 304,
               overflow: "hidden",
               alignItems: "flex-end",
               justifyContent: "center",
@@ -233,10 +220,10 @@ export default async function Image() {
           >
             <img
               src={portraitSrc}
-              width="170"
-              height="228"
+              width={226}
+              height={304}
               alt=""
-              style={{ width: "170px", height: "228px", objectFit: "cover" }}
+              style={{ width: 226, height: 304, objectFit: "cover" }}
             />
           </div>
           <div
@@ -250,7 +237,7 @@ export default async function Image() {
               letterSpacing: 3,
             }}
           >
-            RN, 2026
+            PORTFOLIO
           </div>
         </div>
 

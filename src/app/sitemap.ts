@@ -1,26 +1,15 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 import { projectsData } from "@/data";
+import { absoluteUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://ranaise.site";
+  // A rebuild alone doesn't change a page's content. Omit untracked modification dates.
+  const pages = ["/", "/projects", "/experience", "/about"];
   return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    ...["projects", "experience", "about"].map((route) => ({
-      url: `${baseUrl}/${route}`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    })),
-    ...projectsData.map((project) => ({
-      url: `${baseUrl}/projects/${project.id}`,
-      lastModified: new Date(),
-      changeFrequency: "yearly" as const,
-      priority: project.featured ? 0.8 : 0.6,
+    ...pages.map((path) => ({ url: absoluteUrl(path) })),
+    ...projectsData.map(({ id, screenshot }) => ({
+      url: absoluteUrl(`/projects/${id}`),
+      images: [absoluteUrl(screenshot)],
     })),
   ];
 }

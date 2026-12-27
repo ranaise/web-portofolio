@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { ProjectData } from "@/components/structured-data";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -24,8 +26,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { id } = await params;
   const project = projectsData.find((item) => item.id === id);
   if (!project) return {};
-  const canonicalUrl = `https://ranaise.site/projects/${project.id}`;
-  return { title: project.title, description: project.overview, alternates: { canonical: `/projects/${project.id}` }, openGraph: { title: project.title, description: project.overview, url: canonicalUrl, images: [project.screenshot] } };
+  return pageMetadata({
+    path: `/projects/${project.id}`,
+    title: `${project.searchTitle} | Rafa'na'ilah Septia`,
+    description: project.overview,
+    image: { url: project.screenshot, alt: `${project.title} interface` },
+  });
 }
 
 export default async function ProjectDetailPage({ params }: PageProps) {
@@ -51,6 +57,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
   return (
     <>
+      <ProjectData project={project} />
       <Navbar />
       <main className="project-dossier">
       <nav className="project-dossier-nav" aria-label="Project navigation">

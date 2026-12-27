@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { ProjectListData } from "@/components/structured-data";
 import { ArrowUpRight } from "lucide-react";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
@@ -7,16 +8,16 @@ import { PhotoLightbox } from "@/components/photo-lightbox";
 import { Projects } from "@/components/projects";
 import { games } from "@/data/games";
 
-export const metadata: Metadata = {
-  title: "Work",
-  description: "Software projects, applied AI and interactive applications by Rafa'na'ilah Septia.",
-  alternates: { canonical: "/projects" },
-  openGraph: { url: "https://ranaise.site/projects" },
-};
+export const metadata = pageMetadata({
+  path: "/projects",
+  title: "Software Projects & Sekai Games | Rafa'na'ilah Septia",
+  description: "Explore my work on AI chat moderation, a programming simulator and campus apps, or play my two Sekai games, Starpatch and Frostbite.",
+});
 
 export default function WorkPage() {
   return (
     <>
+      <ProjectListData />
       <Navbar />
       <main className="route-page">
         <Projects />

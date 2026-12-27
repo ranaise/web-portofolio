@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { profileDetails } from "@/data";
+import { siteName, siteUrl } from "@/lib/seo";
 import localFont from "next/font/local";
 import "./globals.css";
 import "./projects/work.css";
@@ -28,29 +30,9 @@ const instrumentSerif = localFont({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Rafa'na'ilah Septia, Software Engineer Portfolio", template: "%s, Rafa'na'ilah Septia" },
-  description: "A portfolio of backend systems, artificial intelligence projects, and interactive applications by Rafa'na'ilah Septia.",
-  keywords: ["Backend Engineer", "AI Enthusiast", "FastAPI", "LLM Integration", "Next.js", "TypeScript", "Developer Portfolio", "Software Engineer"],
-  authors: [{ name: "Rafa'na'ilah Septia" }],
-  metadataBase: new URL("https://ranaise.site"),
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    title: "Rafa'na'ilah Septia, Software Engineer Portfolio",
-    description: "Backend systems, artificial intelligence projects, and interactive applications.",
-    url: "https://ranaise.site",
-    siteName: "Rafa'na'ilah Septia Portfolio",
-    type: "website",
-    locale: "en_US",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Rafa'na'ilah Septia portfolio preview" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Rafa'na'ilah Septia, Software Engineer Portfolio",
-    description: "Backend systems, artificial intelligence projects, and interactive applications.",
-    images: ["/opengraph-image"],
-  },
+  metadataBase: new URL(siteUrl),
+  applicationName: siteName,
+  authors: [{ name: profileDetails.name, url: "/about" }],
   icons: {
     icon: [
       { url: "/rn-logo.svg?v=2", type: "image/svg+xml", sizes: "any" },

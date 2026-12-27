@@ -70,3 +70,18 @@ button.game-print { cursor: pointer; }
 @media (max-width: 374px) {
   .work-links .platform-name { display: none; }
 }
+
+/* Keep every case study linked in the initial HTML, even without carousel controls. */
+.project-carousel-copy:not(.is-active) { display: none; }
+@media (scripting: none) {
+  .project-carousel-viewport, .project-carousel-controls, .project-carousel-index { display: none; }
+  .project-carousel-shell { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
+  .project-carousel-copy, .project-carousel-copy:not(.is-active) {
+    display: flex;
+    border: 1px solid var(--line);
+    padding: 1rem;
+    animation: none;
+  }
+  .project-carousel-copy h2 { margin-top: 1rem; font-size: 2rem; }
+  .project-carousel-action { margin-top: 1rem; }
+}

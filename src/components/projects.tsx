@@ -19,8 +19,6 @@ export function Projects() {
   const [isDragging, setIsDragging] = useState(false);
   const [dragOffset, setDragOffset] = useState(0);
   const pointerStart = useRef<number | null>(null);
-  const activeProject = projectsData[activeIndex];
-  const isInternship = internshipProjectIds.includes(activeProject.id);
 
   useEffect(() => {
     if (paused || isDragging || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -92,6 +90,7 @@ export function Projects() {
         tabIndex={0}
         onKeyDown={handleKeyDown}
         aria-roledescription="carousel"
+        aria-live={paused ? "polite" : "off"}
         aria-label="Software projects"
       >
         <div
@@ -111,15 +110,26 @@ export function Projects() {
           </div>
         </div>
 
-        <div className="project-carousel-copy" key={activeProject.id} aria-live="polite">
-          <div className="project-carousel-copy-topline"><span>{String(activeIndex + 1).padStart(2, "0")} / {String(projectsData.length).padStart(2, "0")}</span><span>{isInternship ? "Internship work" : "Project"}</span><span>{activeProject.year}</span></div>
-          <div>
-            <h2>{activeProject.title}</h2>
-            <p>{activeProject.subtitle}</p>
-            <TechnicalTags items={activeProject.technologies} className="project-carousel-tags" />
-          </div>
-          <Link href={`/projects/${activeProject.id}`} className="project-carousel-action">Open project <ArrowUpRight /></Link>
-        </div>
+        {projectsData.map((project, index) => (
+          <article
+            className={index === activeIndex ? "project-carousel-copy is-active" : "project-carousel-copy"}
+            key={project.id}
+          >
+            <div className="project-carousel-copy-topline">
+              <span>{String(index + 1).padStart(2, "0")} / {String(projectsData.length).padStart(2, "0")}</span>
+              <span>{internshipProjectIds.includes(project.id) ? "Internship work" : "Project"}</span>
+              <span>{project.year}</span>
+            </div>
+            <div>
+              <h2>{project.title}</h2>
+              <p>{project.subtitle}</p>
+              <TechnicalTags items={project.technologies} className="project-carousel-tags" />
+            </div>
+            <Link href={`/projects/${project.id}`} className="project-carousel-action">
+              Open project<span className="sr-only"> — {project.title}</span> <ArrowUpRight />
+            </Link>
+          </article>
+        ))}
       </div>
 
       <div className="project-carousel-controls">
@@ -132,7 +142,7 @@ export function Projects() {
 
       <nav className="project-carousel-index" aria-label="Choose project">
         {projectsData.map((project, index) => (
-          <button key={project.id} type="button" className={index === activeIndex ? "is-active" : ""} onClick={() => { setPaused(true); setActiveIndex(index); }} aria-current={index === activeIndex ? "true" : undefined}>
+          <button key={project.id} type="button" aria-label={`Show ${project.title}`} className={index === activeIndex ? "is-active" : ""} onClick={() => { setPaused(true); setActiveIndex(index); }} aria-current={index === activeIndex ? "true" : undefined}>
             <span>{String(index + 1).padStart(2, "0")}</span>
             <strong>{project.title}</strong>
           </button>
