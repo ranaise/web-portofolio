@@ -15,7 +15,7 @@ export function GameClips() {
   return (
     <Dialog>
       <DialogTrigger className="text-action clips-trigger">
-        <Play aria-hidden /> Watch clips
+        <Play aria-hidden /> Sekai clips
       </DialogTrigger>
       <DialogContent className="clip-viewer">
         <DialogTitle className="sr-only">Gameplay clips</DialogTitle>

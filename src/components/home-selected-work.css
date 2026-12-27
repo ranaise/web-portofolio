@@ -13,6 +13,13 @@
   padding-top: clamp(1.75rem, 3vw, 2.5rem);
   border-top: 1px solid var(--line);
 }
+.home-games header {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  justify-content: space-between;
+}
 .home-games h3 {
   font: 400 clamp(2rem, 3vw, 2.75rem)/1.1 var(--font-serif);
   letter-spacing: -.02em;
@@ -63,16 +70,26 @@
   .home-work-section .home-section-heading { grid-column: 1 / -1; margin-bottom: .75rem; }
   .home-work-section .home-project-grid { display: contents; }
   .home-games { grid-template-columns: 1fr; gap: .5rem; margin: 0; padding: .5rem .8rem; }
-  .home-games header { display: flex; align-items: center; gap: .6rem; justify-content: space-between; }
-  .home-game img { width: 78px; }
-  .home-game + .home-game { border-top: 1px solid var(--line); padding-top: 1rem; }
+  .home-game img { width: 64px; }
+  .home-game-info { gap: .1rem; }
+  .home-game + .home-game { border-top: 1px solid var(--line); padding-top: .65rem; }
 }
 @media (max-width: 767px) {
   .home-work-section .home-section-heading { position: relative; }
   .home-work-section .home-project-copy { row-gap: .45rem; }
   .home-work-section .home-section-heading .text-action { position: absolute; right: 0; top: -.5rem; }
   .home-games { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1.25rem; padding-top: 1.3rem; }
-  .home-games header { display: flex; align-items: center; gap: .6rem; grid-column: 1 / -1; justify-content: space-between; }
+  .home-game.home-orca {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    justify-content: center;
+    gap: clamp(1rem, 6vw, 2.5rem);
+    padding: .4rem 0 1.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .home-orca picture { width: min(46vw, 230px); }
+  .home-game.home-orca img { width: 100%; aspect-ratio: 1200 / 630; }
+  .home-orca .home-game-info { align-items: start; text-align: left; }
 }
 @media (max-width: 599px) {
   .home-games h3 { font-size: clamp(1.8rem, 8vw, 2rem); }

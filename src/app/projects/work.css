@@ -1,4 +1,4 @@
-/* The two smaller projects follow the software index. */
+/* Playable projects follow the software index. */
 .work-extras {
   width: min(1220px, 100%);
   margin: 0 auto;
@@ -69,6 +69,19 @@ button.game-print { cursor: pointer; }
 }
 @media (max-width: 374px) {
   .work-links .platform-name { display: none; }
+}
+.work-browser { padding-bottom: 2rem; }
+.work-browser article {
+  grid-column: 1 / -1;
+  grid-template-columns: min(36%, 350px) 1fr;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+}
+.work-browser article > div:last-child { align-self: center; padding-top: 0; }
+.work-browser p { max-width: 54ch; }
+.work-browser .game-print:hover { border-color: var(--forest); }
+@media (max-width: 560px) {
+  .work-browser article { grid-template-columns: 1fr; gap: 1rem; }
+  .work-browser { padding-bottom: 1rem; }
 }
 
 /* Keep every case study linked in the initial HTML, even without carousel controls. */

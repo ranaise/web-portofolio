@@ -3456,6 +3456,27 @@ body {
   transition: transform .2s ease;
 }
 .nav-link:is(:hover,[aria-current])::after { transform: scaleX(1); }
+.nav-play {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: .4rem;
+  padding: 0 .9rem 0 .55rem;
+  border: 1px solid color-mix(in srgb, var(--forest) 30%, var(--line));
+  border-radius: 50px;
+  background: color-mix(in srgb, var(--forest) 7%, var(--surface));
+  color: var(--forest);
+  font: 600 .83rem/1 var(--font-inter), sans-serif;
+  white-space: nowrap;
+}
+.nav-play:hover { border-color: var(--forest); }
+.nav-play img { height: auto; transition: transform .22s ease; }
+.dark .nav-play img { filter: drop-shadow(0 0 1px #dcedff); }
+.nav-play:is(:hover, :focus-visible) img { transform: translateY(-2px) rotate(-9deg); }
+.mobile-nav-actions .nav-play { margin-right: .25rem; }
+@media (max-width: 369px) {
+  .nav-play span span { display: none; }
+}
 .mobile-sheet { overflow-y: auto; }
 :focus-visible { outline: 2px solid var(--cocoa); outline-offset: 3px; }
 .home-hero h1 { letter-spacing: -.032em; line-height: .97; }

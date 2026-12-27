@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Bot, CalendarDays, Route } from "lucide-react";
 import { projectsData } from "@/data";
@@ -12,12 +12,26 @@ const selectedIds = ["ai-moderator-2026", "medusa-simulator-2026", "nexevent-202
 const projectIcons = { "ai-moderator-2026": Bot, "nexevent-2026": CalendarDays, "medusa-simulator-2026": Route };
 
 function HomeGames() {
+  const wideCover = getImageProps({
+    src: "/games/orca-drift.webp", alt: "", width: 1200, height: 630, sizes: "(max-width: 600px) 46vw, 230px",
+  });
   return (
     <section className="home-games" aria-labelledby="home-games-title">
       <header>
         <h3 id="home-games-title">Games I made</h3>
         <GameClips />
       </header>
+      <Link className="home-game home-orca" href="/play" prefetch={false} aria-label="Play Orca Drift">
+        <picture>
+          <source media="(max-width: 767px)" srcSet={wideCover.props.srcSet} sizes={wideCover.props.sizes} width={1200} height={630} />
+          <Image src="/games/orca-cover.webp" width={480} height={720} sizes="100px" alt="" />
+        </picture>
+        <span className="home-game-info">
+          <strong>Orca Drift</strong>
+          <span>Ocean runner</span>
+          <span className="text-action">Play now <ArrowUpRight /></span>
+        </span>
+      </Link>
       {games.map(game => (
         <a key={game.slug} className="home-game" href={game.playUrl} target="_blank" rel="noreferrer"
           aria-label={`Play ${game.title} on Sekai`}>
